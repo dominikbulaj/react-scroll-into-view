@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       id-token: write
@@ -24,7 +24,7 @@ jobs:
         run: npm ci
       - name: Install playwright
         run: npx playwright install --with-deps
-        timeout-minutes: 5
+        timeout-minutes: 10
       - name: Test
         run: npm run test:ci
       - name: Build
